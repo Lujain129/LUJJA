@@ -1,0 +1,1 @@
+INSERT INTO public.admin_invites (email, full_name, role) VALUES ('damin.lujja@gmail.com', 'LUJJA Admin', 'super_admin') ON CONFLICT (email) DO UPDATE SET role = 'super_admin', accepted_at = NULL, accepted_by = NULL;
