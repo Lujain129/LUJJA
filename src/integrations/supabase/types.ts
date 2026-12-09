@@ -1039,6 +1039,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_content_revision: {
+        Args: { _revision_id: string }
+        Returns: string
+      }
       claim_admin_invite: {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_role"]

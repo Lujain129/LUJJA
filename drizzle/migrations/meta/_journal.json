@@ -29,6 +29,13 @@
       "when": 1796724623872,
       "tag": "0003_invite_initial_lujja_super_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796796142502,
+      "tag": "0004_enforce_publication_and_atomic_reviews",
+      "breakpoints": true
     }
   ]
 }

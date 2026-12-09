@@ -10,7 +10,7 @@ export interface Country {
 export interface City {
   id: string; country_id: string; slug: string; name_en: string; name_ar: string;
   description_en: string; description_ar: string; cover_image_url: string | null; image_credit: string | null; published: boolean;
-  country?: Pick<Country, "slug" | "name_en" | "name_ar">;
+  country?: Pick<Country, "slug" | "name_en" | "name_ar"> | undefined;
 }
 export interface Category { id: string; slug: string; name_en: string; name_ar: string; description_en: string; description_ar: string; published: boolean }
 export interface Landmark {

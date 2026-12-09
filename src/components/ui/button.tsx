@@ -21,6 +21,6 @@ export function Button({ className, variant, size, type = "button", ...props }: 
   return <button type={type} className={cn(buttonStyles({ variant, size }), className)} {...props} />;
 }
 
-export function ButtonLink({ to, children, className, variant = "default", size = "default", ...props }: { to: string; children: ReactNode; className?: string } & VariantProps<typeof buttonStyles> & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
+export function ButtonLink({ to, children, className, variant = "default", size = "default", ...props }: { to: string; children: ReactNode; className?: string | undefined } & VariantProps<typeof buttonStyles> & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   return <Link to={to} className={cn(buttonStyles({ variant, size }), className)} {...props}>{children}</Link>;
 }
