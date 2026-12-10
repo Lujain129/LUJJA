@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Public pages share a bounded content query through a publishable-key server function; RLS exposes only published content, keeping private records out of SSR.
+- Authenticated account and editor pages live below the pathless authenticated layout; each privileged server function checks the caller's database role independently.
+- Use the language provider for UI copy and paired content fields; the auth provider owns the sole identity-change listener.
+- Published content is immutable to editors; revisions are approved through a database transaction so existing public content stays live until approval.
+- Browser-only map code is dynamically imported and uses MapLibre's bundled worker; never import it into the SSR route graph.
+- Store media asset pointers in source and retain attribution/source records; private uploaded media is served publicly only after its media record is approved.

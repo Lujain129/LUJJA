@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode, Ref } from "react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
@@ -11,16 +11,20 @@ export const buttonStyles = cva(
     ghost: "bg-transparent text-foreground hover:bg-secondary",
     accent: "bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground",
     hero: "border border-primary-foreground/45 bg-primary-foreground text-primary hover:bg-secondary",
+    secondary: "bg-secondary text-secondary-foreground hover:bg-muted",
+    link: "text-primary underline-offset-4 hover:underline",
     destructive: "bg-destructive text-destructive-foreground hover:opacity-90",
-  }, size: { sm: "min-h-9 px-3 text-[11px]", default: "", lg: "min-h-13 px-7 text-sm" } },
+  }, size: { sm: "min-h-9 px-3 text-[11px]", default: "", lg: "min-h-13 px-7 text-sm", icon: "h-10 w-10 p-0" } },
   defaultVariants: { variant: "default", size: "default" } }
 );
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & VariantProps<typeof buttonStyles>;
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement> | undefined } & VariantProps<typeof buttonStyles>;
 export function Button({ className, variant, size, type = "button", ...props }: ButtonProps) {
   return <button type={type} className={cn(buttonStyles({ variant, size }), className)} {...props} />;
 }
 
-export function ButtonLink({ to, children, className, variant = "default", size = "default", ...props }: { to: string; children: ReactNode; className?: string | undefined } & VariantProps<typeof buttonStyles> & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
-  return <Link to={to} className={cn(buttonStyles({ variant, size }), className)} {...props}>{children}</Link>;
+export const buttonVariants = buttonStyles;
+
+export function ButtonLink({ to, children, className, variant = "default", size = "default" }: { to: string; children: ReactNode; className?: string | undefined } & VariantProps<typeof buttonStyles>) {
+  return <Link to={to} className={cn(buttonStyles({ variant, size }), className)}>{children}</Link>;
 }

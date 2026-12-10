@@ -4,7 +4,7 @@ import { matchesSearch } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
 import { text, type PublicContent } from "@/lib/types";
 
-export function SearchResults({ content, query, onNavigate }: { content: PublicContent; query: string; onNavigate?: () => void }) {
+export function SearchResults({ content, query, onNavigate }: { content: PublicContent; query: string; onNavigate?: (() => void) | undefined }) {
   const { locale, t } = useLanguage();
   const landmarks = content.landmarks.filter((item) => matchesSearch(query, item.name_en, item.name_ar, item.intro_en, item.intro_ar, item.city.name_en, item.city.name_ar, item.city.country?.name_en, item.city.country?.name_ar));
   const countries = content.countries.filter((item) => matchesSearch(query, item.name_en, item.name_ar, item.description_en, item.description_ar));
@@ -22,7 +22,7 @@ export function SearchResults({ content, query, onNavigate }: { content: PublicC
   </div>;
 }
 type Item = { id: string; to: string; params: Record<string, string>; title: string; subtitle: string };
-function ResultGroup({ title, items, onNavigate }: { title: string; items: Item[]; onNavigate?: () => void }) {
+function ResultGroup({ title, items, onNavigate }: { title: string; items: Item[]; onNavigate?: (() => void) | undefined }) {
   if (!items.length) return null;
   return <section><h2 className="mb-3 border-b border-border pb-3 text-xs font-bold uppercase tracking-widest text-muted-foreground">{title} · {items.length}</h2><div className="divide-y divide-border">{items.map((item) => <Link key={item.id} to={item.to} params={item.params} onClick={onNavigate} className="group flex items-center justify-between gap-4 py-4"><span><span className="block font-display text-xl group-hover:text-accent">{item.title}</span><span className="mt-1 line-clamp-1 block text-xs text-muted-foreground">{item.subtitle}</span></span><ArrowUpRight size={17} className="shrink-0 rtl:-scale-x-100" /></Link>)}</div></section>;
 }

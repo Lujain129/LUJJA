@@ -1,12 +1,14 @@
 import { useEffect, useRef } from "react";
-import maplibregl, { Map as MapLibreMap, type GeoJSONSource, type MapMouseEvent } from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
+import { Map as MapLibreMap, type GeoJSONSource } from "maplibre-gl";
+import type { FeatureCollection } from "geojson";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Landmark } from "@/lib/types";
 
 maplibregl.setWorkerUrl(workerUrl);
 
-export default function WorldMap({ landmarks, selectedId, onSelect, compact = false }: { landmarks: Landmark[]; selectedId?: string; onSelect: (id: string) => void; compact?: boolean }) {
+export default function WorldMap({ landmarks, selectedId, onSelect, compact = false }: { landmarks: Landmark[]; selectedId?: string | undefined; onSelect: (id: string) => void; compact?: boolean | undefined }) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const selectRef = useRef(onSelect);
@@ -33,13 +35,13 @@ export default function WorldMap({ landmarks, selectedId, onSelect, compact = fa
       map.addLayer({ id: "clusters", type: "circle", source: "landmarks", filter: ["has", "point_count"], paint: { "circle-color": accent, "circle-radius": ["step", ["get", "point_count"], 18, 5, 22, 12, 27], "circle-stroke-width": 2, "circle-stroke-color": ivory } });
       map.addLayer({ id: "cluster-count", type: "symbol", source: "landmarks", filter: ["has", "point_count"], layout: { "text-field": "{point_count_abbreviated}", "text-size": 11 }, paint: { "text-color": ivory } });
       map.addLayer({ id: "points", type: "circle", source: "landmarks", filter: ["!", ["has", "point_count"]], paint: { "circle-color": primary, "circle-radius": 7, "circle-stroke-width": 3, "circle-stroke-color": ivory } });
-      map.on("click", "points", (event: MapMouseEvent) => {
-        const id = event.features?.[0]?.properties?.id;
+      map.on("click", "points", (event) => {
+        const id = event.features?.[0]?.properties?.["id"];
         if (typeof id === "string") selectRef.current(id);
       });
       map.on("click", "clusters", async (event) => {
         const feature = event.features?.[0];
-        const clusterId = feature?.properties?.cluster_id;
+        const clusterId = feature?.properties?.["cluster_id"];
         if (clusterId === undefined || !feature || feature.geometry.type !== "Point") return;
         const source = map.getSource("landmarks") as GeoJSONSource;
         const zoom = await source.getClusterExpansionZoom(clusterId);
@@ -70,6 +72,6 @@ export default function WorldMap({ landmarks, selectedId, onSelect, compact = fa
   return <div ref={container} className={compact ? "h-full min-h-80 w-full" : "h-full min-h-[26rem] w-full"} role="region" aria-label="Interactive landmark map" />;
 }
 
-function features(landmarks: Landmark[]): GeoJSON.FeatureCollection {
+function features(landmarks: Landmark[]): FeatureCollection {
   return { type: "FeatureCollection", features: landmarks.map((landmark) => ({ type: "Feature", properties: { id: landmark.id, slug: landmark.slug, name: landmark.name_en }, geometry: { type: "Point", coordinates: [landmark.longitude, landmark.latitude] } })) };
 }

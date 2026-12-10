@@ -117,7 +117,7 @@
   }
   .eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; }
   .editorial-title {
-    font-family: var(--font-display); font-weight: 400; letter-spacing: -0.035em;
+    font-family: var(--font-display); font-weight: 400; letter-spacing: 0;
     line-height: 0.98; text-wrap: balance;
   }
   html[lang="ar"] .editorial-title { letter-spacing: 0; line-height: 1.18; }

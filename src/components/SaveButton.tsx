@@ -24,12 +24,9 @@ export function SaveButton({ type, id }: { type: "landmark" | "story"; id: strin
       return;
     }
     if (!user.email_confirmed_at) { toast.error(t("auth.checkEmailText")); return; }
-    const table = type === "landmark" ? "favorites" : "saved_stories";
-    const column = type === "landmark" ? "landmark_id" : "story_id";
-    const query = saved
-      ? supabase.from(table).delete().eq("user_id", user.id).eq(column, id)
-      : supabase.from(table).insert({ user_id: user.id, [column]: id });
-    const { error } = await query;
+    const { error } = type === "landmark"
+      ? await (saved ? supabase.from("favorites").delete().eq("user_id", user.id).eq("landmark_id", id) : supabase.from("favorites").insert({ user_id: user.id, landmark_id: id }))
+      : await (saved ? supabase.from("saved_stories").delete().eq("user_id", user.id).eq("story_id", id) : supabase.from("saved_stories").insert({ user_id: user.id, story_id: id }));
     if (error) { toast.error(error.message); return; }
     await queryClient.invalidateQueries({ queryKey: ["saved-items", user.id] });
     toast.success(saved ? t("action.save") : t("action.saved"));

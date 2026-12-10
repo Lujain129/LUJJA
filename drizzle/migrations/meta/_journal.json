@@ -36,6 +36,13 @@
       "when": 1796796142502,
       "tag": "0004_enforce_publication_and_atomic_reviews",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796863733434,
+      "tag": "0005_secure_editor_media_uploads",
+      "breakpoints": true
     }
   ]
 }
