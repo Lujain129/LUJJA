@@ -18,7 +18,7 @@ export const getAdminData=createServerFn({method:"GET"}).middleware([requireSupa
 });
 export const saveEditorial=createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator(input=>z.object({table:tableSchema,id:z.string().uuid().optional(),payload:z.record(z.string(),z.unknown()),submit:z.boolean().default(false)}).parse(input)).handler(async({context,data})=>{
  const db:SupabaseClient=context.supabase;await checkEditor(db);const payload=validateEditorial(data.table,data.payload);
- if(data.id){const {data:old,error}=await db.from(data.table).select("status,published").eq("id",data.id).single();if(error)throw error;if(old?.['status']==="published"){
+ if(data.id){const {data:old,error}=await db.from(data.table).select(["landmarks","stories","tours"].includes(data.table)?"status":"published").eq("id",data.id).single();if(error)throw error;if(old?.['status']==="published"){
  const {error}=await db.from("content_revisions").insert({entity_type:entityType(data.table),entity_id:data.id,payload,created_by:context.userId});if(error)throw error;return {revision:true,id:data.id};}
  if(old?.['published']===true&&!await checkEditor(db,true))throw new Error("Published destinations require Super Admin editing");
  const content=["landmarks","stories","tours"].includes(data.table);
