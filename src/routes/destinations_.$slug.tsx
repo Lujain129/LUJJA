@@ -7,7 +7,7 @@ import { seo } from "@/lib/seo";
 import { LandmarkCard } from "@/components/Cards";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ButtonLink } from "@/components/ui/button";
-export const Route = createFileRoute("/destinations/$slug")({
+export const Route = createFileRoute("/destinations_/$slug")({
   loader: async ({ context, params }) => { const content = await context.queryClient.ensureQueryData(contentQuery); if (![...content.countries, ...content.cities].some((x) => x.slug === params.slug)) throw notFound(); return content; },
   head: ({ loaderData, params }) => { const place = loaderData && [...loaderData.countries, ...loaderData.cities].find((x) => x.slug === params.slug); return { meta: seo(place ? `${place.name_en} | LUJJA` : "Destination | LUJJA", place?.description_en ?? "Discover this destination with LUJJA.", place?.cover_image_url) }; }, component: DestinationDetail,
 });

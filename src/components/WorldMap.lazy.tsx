@@ -33,7 +33,7 @@ export default function WorldMap({ landmarks, selectedId, onSelect, compact = fa
     map.on("load", () => {
       map.addSource("landmarks", { type: "geojson", data: features(dataRef.current), cluster: true, clusterMaxZoom: 11, clusterRadius: 42 });
       map.addLayer({ id: "clusters", type: "circle", source: "landmarks", filter: ["has", "point_count"], paint: { "circle-color": accent, "circle-radius": ["step", ["get", "point_count"], 18, 5, 22, 12, 27], "circle-stroke-width": 2, "circle-stroke-color": ivory } });
-      map.addLayer({ id: "cluster-count", type: "symbol", source: "landmarks", filter: ["has", "point_count"], layout: { "text-field": "{point_count_abbreviated}", "text-size": 11 }, paint: { "text-color": ivory } });
+      map.addLayer({ id: "cluster-count", type: "symbol", source: "landmarks", filter: ["has", "point_count"], layout: { "text-field": "{point_count_abbreviated}", "text-font": ["Noto Sans Regular"], "text-size": 11 }, paint: { "text-color": ivory } });
       map.addLayer({ id: "points", type: "circle", source: "landmarks", filter: ["!", ["has", "point_count"]], paint: { "circle-color": primary, "circle-radius": 7, "circle-stroke-width": 3, "circle-stroke-color": ivory } });
       map.on("click", "points", (event) => {
         const id = event.features?.[0]?.properties?.["id"];

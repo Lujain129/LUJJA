@@ -1,6 +1,6 @@
 import { Languages, Menu, Search, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { useAuth } from "@/lib/auth";
 import { usePublicContent } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
@@ -11,7 +11,9 @@ import { SearchResults } from "./SearchResults";
 export function SiteHeader() {
   const { locale, setLocale, t } = useLanguage();
   const content = usePublicContent();
-  const { user } = useAuth();
+  const { user: sessionUser } = useAuth();
+  const hydrated = useHydrated();
+  const user = hydrated ? sessionUser : null;
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");

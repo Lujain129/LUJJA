@@ -23,9 +23,9 @@ import { Route as ToursRouteImport } from './routes/tours'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCollectionRouteImport } from './routes/_authenticated/collection'
-import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
+import { Route as DestinationsSlugRouteImport } from './routes/destinations_.$slug'
 import { Route as LandmarksSlugRouteImport } from './routes/landmarks.$slug'
-import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
+import { Route as StoriesSlugRouteImport } from './routes/stories_.$slug'
 import { Route as ApiPublicMediaIdRouteImport } from './routes/api/public/media/$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -98,9 +98,9 @@ const AuthenticatedCollectionRoute = AuthenticatedCollectionRouteImport.update({
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const DestinationsSlugRoute = DestinationsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => DestinationsRoute,
+  id: '/destinations_/$slug',
+  path: '/destinations/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const LandmarksSlugRoute = LandmarksSlugRouteImport.update({
   id: '/landmarks/$slug',
@@ -108,9 +108,9 @@ const LandmarksSlugRoute = LandmarksSlugRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const StoriesSlugRoute = StoriesSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => StoriesRoute,
+  id: '/stories_/$slug',
+  path: '/stories/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicMediaIdRoute = ApiPublicMediaIdRouteImport.update({
   id: '/api/public/media/$id',
@@ -123,11 +123,11 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin-setup': typeof AdminSetupRoute
   '/auth': typeof AuthRoute
-  '/destinations': typeof DestinationsRouteWithChildren
+  '/destinations': typeof DestinationsRoute
   '/explore': typeof ExploreRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
-  '/stories': typeof StoriesRouteWithChildren
+  '/stories': typeof StoriesRoute
   '/tours': typeof ToursRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -142,11 +142,11 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/admin-setup': typeof AdminSetupRoute
   '/auth': typeof AuthRoute
-  '/destinations': typeof DestinationsRouteWithChildren
+  '/destinations': typeof DestinationsRoute
   '/explore': typeof ExploreRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
-  '/stories': typeof StoriesRouteWithChildren
+  '/stories': typeof StoriesRoute
   '/tours': typeof ToursRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -163,18 +163,18 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin-setup': typeof AdminSetupRoute
   '/auth': typeof AuthRoute
-  '/destinations': typeof DestinationsRouteWithChildren
+  '/destinations': typeof DestinationsRoute
   '/explore': typeof ExploreRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
-  '/stories': typeof StoriesRouteWithChildren
+  '/stories': typeof StoriesRoute
   '/tours': typeof ToursRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/collection': typeof AuthenticatedCollectionRoute
-  '/destinations/$slug': typeof DestinationsSlugRoute
+  '/destinations_/$slug': typeof DestinationsSlugRoute
   '/landmarks/$slug': typeof LandmarksSlugRoute
-  '/stories/$slug': typeof StoriesSlugRoute
+  '/stories_/$slug': typeof StoriesSlugRoute
   '/api/public/media/$id': typeof ApiPublicMediaIdRoute
 }
 export interface FileRouteTypes {
@@ -232,9 +232,9 @@ export interface FileRouteTypes {
     | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/_authenticated/collection'
-    | '/destinations/$slug'
+    | '/destinations_/$slug'
     | '/landmarks/$slug'
-    | '/stories/$slug'
+    | '/stories_/$slug'
     | '/api/public/media/$id'
   fileRoutesById: FileRoutesById
 }
@@ -244,13 +244,15 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminSetupRoute: typeof AdminSetupRoute
   AuthRoute: typeof AuthRoute
-  DestinationsRoute: typeof DestinationsRouteWithChildren
+  DestinationsRoute: typeof DestinationsRoute
   ExploreRoute: typeof ExploreRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
-  StoriesRoute: typeof StoriesRouteWithChildren
+  StoriesRoute: typeof StoriesRoute
   ToursRoute: typeof ToursRoute
+  DestinationsSlugRoute: typeof DestinationsSlugRoute
   LandmarksSlugRoute: typeof LandmarksSlugRoute
+  StoriesSlugRoute: typeof StoriesSlugRoute
   ApiPublicMediaIdRoute: typeof ApiPublicMediaIdRoute
 }
 
@@ -354,12 +356,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCollectionRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/destinations/$slug': {
-      id: '/destinations/$slug'
-      path: '/$slug'
+    '/destinations_/$slug': {
+      id: '/destinations_/$slug'
+      path: '/destinations/$slug'
       fullPath: '/destinations/$slug'
       preLoaderRoute: typeof DestinationsSlugRouteImport
-      parentRoute: typeof DestinationsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/landmarks/$slug': {
       id: '/landmarks/$slug'
@@ -368,12 +370,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LandmarksSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/stories/$slug': {
-      id: '/stories/$slug'
-      path: '/$slug'
+    '/stories_/$slug': {
+      id: '/stories_/$slug'
+      path: '/stories/$slug'
       fullPath: '/stories/$slug'
       preLoaderRoute: typeof StoriesSlugRouteImport
-      parentRoute: typeof StoriesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/media/$id': {
       id: '/api/public/media/$id'
@@ -400,42 +402,21 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface DestinationsRouteChildren {
-  DestinationsSlugRoute: typeof DestinationsSlugRoute
-}
-
-const DestinationsRouteChildren: DestinationsRouteChildren = {
-  DestinationsSlugRoute: DestinationsSlugRoute,
-}
-
-const DestinationsRouteWithChildren = DestinationsRoute._addFileChildren(
-  DestinationsRouteChildren,
-)
-
-interface StoriesRouteChildren {
-  StoriesSlugRoute: typeof StoriesSlugRoute
-}
-
-const StoriesRouteChildren: StoriesRouteChildren = {
-  StoriesSlugRoute: StoriesSlugRoute,
-}
-
-const StoriesRouteWithChildren =
-  StoriesRoute._addFileChildren(StoriesRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AdminSetupRoute: AdminSetupRoute,
   AuthRoute: AuthRoute,
-  DestinationsRoute: DestinationsRouteWithChildren,
+  DestinationsRoute: DestinationsRoute,
   ExploreRoute: ExploreRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
-  StoriesRoute: StoriesRouteWithChildren,
+  StoriesRoute: StoriesRoute,
   ToursRoute: ToursRoute,
+  DestinationsSlugRoute: DestinationsSlugRoute,
   LandmarksSlugRoute: LandmarksSlugRoute,
+  StoriesSlugRoute: StoriesSlugRoute,
   ApiPublicMediaIdRoute: ApiPublicMediaIdRoute,
 }
 export const routeTree = rootRouteImport

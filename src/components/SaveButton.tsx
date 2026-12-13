@@ -27,7 +27,7 @@ export function SaveButton({ type, id }: { type: "landmark" | "story"; id: strin
     const { error } = type === "landmark"
       ? await (saved ? supabase.from("favorites").delete().eq("user_id", user.id).eq("landmark_id", id) : supabase.from("favorites").insert({ user_id: user.id, landmark_id: id }))
       : await (saved ? supabase.from("saved_stories").delete().eq("user_id", user.id).eq("story_id", id) : supabase.from("saved_stories").insert({ user_id: user.id, story_id: id }));
-    if (error) { toast.error(error.message); return; }
+    if (error) { toast.error(t("common.error")); return; }
     await queryClient.invalidateQueries({ queryKey: ["saved-items", user.id] });
     toast.success(saved ? t("action.save") : t("action.saved"));
   }
