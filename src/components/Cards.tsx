@@ -9,7 +9,7 @@ export function LandmarkCard({ landmark, onFocus }: { landmark: Landmark; onFocu
   return (
     <article className="group flex h-full flex-col" onMouseEnter={onFocus} onFocus={onFocus}>
       <Link to="/landmarks/$slug" params={{ slug: landmark.slug }} className="image-zoom relative block aspect-[4/5] overflow-hidden rounded-sm bg-secondary">
-        {landmark.cover_image_url ? <Photo src={landmark.cover_image_url} alt={text(locale, landmark.cover_image_alt_en, landmark.cover_image_alt_ar)} loading="lazy" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center p-8 text-muted-foreground">{t("common.empty")}</div>}
+        <Photo src={landmark.cover_image_url ?? undefined} alt={text(locale, landmark.cover_image_alt_en, landmark.cover_image_alt_ar)} loading="lazy" className="h-full w-full object-cover" />
         {landmark.hidden_gem && <span className="absolute start-3 top-3 bg-background px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-foreground">{t("home.gems")}</span>}
       </Link>
       <div className="flex flex-1 flex-col pt-4">
@@ -29,7 +29,7 @@ export function StoryCard({ story, horizontal = false }: { story: Story; horizon
   return (
     <article className={horizontal ? "group grid gap-6 sm:grid-cols-2" : "group"}>
       <Link to="/stories/$slug" params={{ slug: story.slug }} className="image-zoom block aspect-[16/10] overflow-hidden rounded-sm bg-secondary">
-        {story.cover_image_url && <Photo src={story.cover_image_url} alt={text(locale, story.cover_image_alt_en, story.cover_image_alt_ar)} loading="lazy" className="h-full w-full object-cover" />}
+        <Photo src={story.cover_image_url ?? undefined} alt={text(locale, story.cover_image_alt_en, story.cover_image_alt_ar)} loading="lazy" className="h-full w-full object-cover" />
       </Link>
       <div className="pt-4">
         <p className="eyebrow">{text(locale, story.category.name_en, story.category.name_ar)}</p>

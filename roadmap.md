@@ -1,11 +1,23 @@
 # LUJJA delivery roadmap
 
-- [ ] Establish the bilingual editorial design system and LUJJA branding.
-- [ ] Create the database schema, security policies, roles, workflow, and verified seed content.
-- [ ] Build the responsive public shell, homepage, search, destinations, stories, tours, and landmark pages.
-- [ ] Build the database-connected interactive world map with filters and synchronized cards.
-- [ ] Implement email authentication, verification, password recovery, account settings, and saved collections.
-- [ ] Implement the role-protected admin dashboard, content management, review workflow, users, and activity logs.
-- [ ] Test critical public, account, admin, map, language, and responsive flows; document executed and unexecuted checks.
-- [ ] Prepare setup/handover documentation and a clean downloadable source ZIP.
-- [ ] Activate damin.lujja@gmail.com as initial Super Admin: invitation is stored; registration, email verification, and invitation acceptance remain.
+## Implemented initial release
+- [x] Bilingual editorial design system, approved palette, uploaded LUJJA logo and favicon.
+- [x] Database schema, roles, RLS, publication validation, revisions and referenced initial content.
+- [x] Public shell, homepage, search, destinations, tours, About, full landmark and story detail pages.
+- [x] Database-connected world map with clustering, filters and card synchronization.
+- [x] Email auth/recovery screens, verified private collections, profile changes, deletion requests and sign-out.
+- [x] Core editor workspace, content drafts, review/publication, sources, team invitations, activity logs and settings.
+- [x] Automated rules tests and real-data public/account/editor/publication browser checks, with report of unexecuted tests.
+- [x] Setup, backup, source, limitation and testing documentation.
+
+## Handover
+- [x] Generate and inspect a clean downloadable source ZIP with 11 available static assets.
+
+## Owner/external dependencies
+- [ ] Activate damin.lujja@gmail.com — owner must register, confirm their mailbox and accept `/admin-setup`.
+- [ ] Independently review bilingual cultural content — requires subject-matter/translation review before full accuracy acceptance.
+- [ ] Expand licensed photography and verified dataset — blocked source photos and wider researched content are not fabricated.
+- [ ] Verify real auth-email delivery and recovery — requires mailbox redemption and final-domain configuration.
+
+## Not yet full master-brief acceptance
+The working initial release is not the complete final platform. `docs/KNOWN_LIMITATIONS.md` identifies remaining editor forms, media/gallery management, granular permissions, user management, notifications, pagination, privacy controls, operational/security review and full geographic coverage. These are not marked complete.
