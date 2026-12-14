@@ -2,7 +2,7 @@
 
 ## Exact account and current addresses
 
-Login email: **damin.lujja@gmail.com**
+Login email: **admin.lujja@gmail.com**
 
 Current preview dashboard: https://id-preview--a4df7bb9-d204-4e82-b1f9-c564691ec4dd.lovable.app/admin
 
@@ -16,13 +16,13 @@ The app has not been published; the primary address is reserved, not proof of a 
 
 ## First access
 
-1. Register using the exact invited email and choose a private password.
-2. Confirm your email through the message sent to your mailbox.
-3. Sign in and open `/admin-setup`, then accept the invitation.
-4. Open `/admin`. The verified invitation grants the stored Super Admin role, not user-editable metadata.
-5. If already registered, use Sign in. If your password is lost, use Forgot password and redeem the email link.
+1. Sign in with **admin.lujja@gmail.com** and your existing private password; do not register another account.
+2. Open `/admin-setup`. The invitation was already accepted during the account-level verification on December 14, 2026, so the page now displays **Admin**.
+3. Click **Admin** or open `/admin` directly.
+4. Confirm the workspace displays **Super Admin** and your email. Admin team and Settings are available.
+5. If your password is lost, use Forgot password and redeem the newest email link; do not register again.
 
-No shared password or auto-confirmed owner account is created. The owner account was absent when checked. The invitation already exists and is pending; mailbox delivery, owner login and link redemption cannot be verified without the owner completing these steps. Email confirmation is retained and signups remain enabled.
+The pending invitation originally targeted `damin.lujja@gmail.com`, while the existing verified account uses `admin.lujja@gmail.com`. The same invitation was corrected, then accepted through the authenticated account and the existing database function. Its accepted user matches the existing account, which now has the stored `super_admin` role. No duplicate account, password change, client-side grant or authentication relaxation was made. Mailbox/password-recovery delivery was not tested by this repair.
 
 ## Landmark photographs
 

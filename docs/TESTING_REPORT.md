@@ -65,7 +65,7 @@ The latest harness output was `build OK`. Builds/typechecks were not run manuall
 ## Not executed
 
 - Real email signup/login credentials, confirmation delivery/redemption, resend and password reset through a mailbox.
-- Initial owner invitation acceptance.
+- Initial owner mailbox confirmation delivery (invitation acceptance itself was verified during the repair below).
 - Editor email-invitation delivery and acceptance.
 - Password changes, email changes, deletion-request processing.
 - Full malicious-file penetration testing beyond signature and decoding validation.
@@ -86,3 +86,13 @@ See `KNOWN_LIMITATIONS.md` for remaining acceptance work; no unexecuted test is 
 - Verified-account favorites were read back through My Collection after hydration.
 - QA landmark, its sources, photos, media objects and temporary role were cleaned up; real records and owner invitation retained.
 - Initial owner account does not yet exist. Its invitation is pending. Owner password login and mailbox confirmation/recovery are **not verified**; no password was created or exposed. The existing secure registration/confirmation/invitation-acceptance flow is connected with direct links.
+
+## December 14 owner invitation repair (supersedes the earlier owner status)
+
+- Found one verified account for admin.lujja@gmail.com, with no stored admin role, and one pending Super Admin invitation incorrectly addressed to damin.lujja@gmail.com.
+- Corrected the existing invitation only; no account was created, no password was changed and no role was inserted through an administrative data edit.
+- Signed in as the named existing account using the secure session tool and clicked Accept invitation on the real page. The existing authenticated database function stored the role and acceptance atomically.
+- Readback confirmed the invitation email, accepted user ID and existing verified account match, with the stored super_admin role.
+- The read-only regression check is `python3 src/test/admin-invitation.browser.py`, after a separate secure session command for the owner. It checks actual dashboard access, the stored role shown by Admin team, the accepted invitation and Settings without changing content.
+
+- Owner browser regression passed on a phone-sized viewport, with zero runtime errors. Existing automated suite: 15/15 passed; latest preview check: build OK. Database readback found exactly one owner account and one matching accepted invitation, and no invitation for the incorrect email.

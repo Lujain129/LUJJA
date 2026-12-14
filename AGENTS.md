@@ -39,3 +39,4 @@ use the editor.
 
 - Landmark photo operations use a role-checked server function and an atomic database function; source media is retained on removal so shared records and historical references remain intact.
 - Uploaded landmark media uses same-origin public media paths after approval, so preview and published pages resolve the same approved image without environment-specific URLs.
+- Account-specific invitation regressions use a read-only authenticated browser check beside existing tests, so stored roles and accepted invitations are verified through the real restricted workspace rather than fixtures.

@@ -41,10 +41,10 @@ Create the private `lujja-media` storage bucket with an 8 MB limit and allow JPE
 
 ## Initial Super Admin
 
-1. Open `/auth` and create an account with **damin.lujja@gmail.com**.
-2. Confirm the email using the message sent to that mailbox.
-3. Sign in and open `/admin-setup`.
-4. Accept the stored invitation, then open `/admin`.
+1. Sign in with the existing verified **admin.lujja@gmail.com** account; do not register again.
+2. Open `/admin-setup` and click **Admin**, or open `/admin` directly.
+3. The corrected invitation has already been accepted by that account and its stored role is Super Admin.
+4. See [current access instructions](docs/ADMIN_ACCESS.md) for the exact preview addresses.
 5. Change email/password in `/account`; password recovery is available from `/auth`.
 
 No password is pre-created, stored in the repository or included in the ZIP. The invitation does not activate until the email is verified and accepted.

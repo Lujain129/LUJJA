@@ -14,7 +14,7 @@
 - [x] Generate and inspect a clean downloadable source ZIP with 11 available static assets.
 
 ## Owner/external dependencies
-- [ ] Activate admin.lujja@gmail.com — preserve the verified account and accept `/admin-setup`.
+- [x] Activate admin.lujja@gmail.com — existing verified account accepted the corrected invitation and opened the Super Admin dashboard.
 - [ ] Independently review bilingual cultural content — requires subject-matter/translation review before full accuracy acceptance.
 - [ ] Expand licensed photography and verified dataset — blocked source photos and wider researched content are not fabricated.
 - [ ] Verify real auth-email delivery and recovery — requires mailbox redemption and final-domain configuration.
@@ -29,6 +29,6 @@ The working initial release is not the complete final platform. `docs/KNOWN_LIMI
 - [x] Verify public/mobile/desktop/Arabic/English, signed-in Super Admin, direct Editor denials and image upload readback.
 
 ## Admin invitation repair
-- [ ] Correct the pending invitation to the existing verified admin.lujja@gmail.com account without duplicating accounts.
-- [ ] Verify invitation acceptance and Super Admin dashboard access as the owner.
-- [ ] Update access instructions and add a concrete account/invitation regression check.
+- [x] Correct the pending invitation to the existing verified admin.lujja@gmail.com account without duplicating accounts.
+- [x] Verify invitation acceptance and Super Admin dashboard access as the owner.
+- [x] Update access instructions and add a concrete account/invitation regression check.

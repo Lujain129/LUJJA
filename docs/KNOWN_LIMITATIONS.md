@@ -14,7 +14,7 @@ The delivered release must not be presented as fully complete against the master
 
 - Password registration/recovery code is implemented, with email sign-in enabled and confirmation retained. Real mailbox delivery, email-link redemption, change-email confirmation, resend delivery and password-change delivery were not exercised end-to-end.
 - Managed authentication emails use the current Cloud sender/templates; custom bilingual branded auth-email templates and a verified sender domain are not configured.
-- Initial owner Super Admin invitation is stored but owner registration, email confirmation and invitation acceptance are still required.
+- The existing verified admin.lujja@gmail.com account accepted its corrected Super Admin invitation during the December 14 repair. Mailbox/password-recovery delivery remains outside that check.
 - Account deletion records a request. Automated deletion, an in-app approval workflow and confirmed retention periods are not implemented.
 - Collections are always private; a configurable privacy-settings toggle is not provided.
 
