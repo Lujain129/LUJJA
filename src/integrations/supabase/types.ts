@@ -1056,6 +1056,10 @@ export type Database = {
       }
       is_content_editor: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_verified_member: { Args: Record<PropertyKey, never>; Returns: boolean }
+      manage_landmark_photos: {
+        Args: { _action: string; _landmark_id: string; _payload?: Json }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "super_admin" | "editor"

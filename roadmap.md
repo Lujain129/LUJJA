@@ -21,3 +21,9 @@
 
 ## Not yet full master-brief acceptance
 The working initial release is not the complete final platform. `docs/KNOWN_LIMITATIONS.md` identifies remaining editor forms, media/gallery management, granular permissions, user management, notifications, pagination, privacy controls, operational/security review and full geographic coverage. These are not marked complete.
+
+## Current refinement request
+- [x] Apply the new balanced cultural palette across existing pages and bilingual layouts.
+- [x] Elegant missing-photo states and real landmark image upload, replace, reorder and delete tools.
+- [x] Check owner invitation/account and connect secure password setup/recovery; verify full Super Admin access with a temporary account. Owner mailbox/login still requires the owner.
+- [x] Verify public/mobile/desktop/Arabic/English, signed-in Super Admin, direct Editor denials and image upload readback.

@@ -1,0 +1,1 @@
+ALTER POLICY "Editors add media records" ON public.media_library WITH CHECK ((select public.is_content_editor()) AND uploaded_by=(select auth.uid()) AND (NOT is_public OR (select public.has_role((select auth.uid()),'super_admin'))));

@@ -36,3 +36,6 @@ use the editor.
 - Published content is immutable to editors; revisions are approved through a database transaction so existing public content stays live until approval.
 - Browser-only map code is dynamically imported and uses MapLibre's bundled worker; never import it into the SSR route graph.
 - Store media asset pointers in source and retain attribution/source records; private uploaded media is served publicly only after its media record is approved.
+
+- Landmark photo operations use a role-checked server function and an atomic database function; source media is retained on removal so shared records and historical references remain intact.
+- Uploaded landmark media uses same-origin public media paths after approval, so preview and published pages resolve the same approved image without environment-specific URLs.

@@ -20,7 +20,7 @@ The delivered release must not be presented as fully complete against the master
 
 ## Administration
 
-- Working core CRUD/edit/publication/revision tools are present. Visitor-info and multi-image gallery tables are not exposed as full editor forms yet.
+- Working core CRUD/edit/publication/revision tools are present. Super Admin landmark gallery upload, replace, cover selection, reorder and removal are now implemented. Visitor-info and story-gallery forms remain outstanding.
 - Review change requests can be recorded but a full discussion/notification loop is not implemented.
 - Editor access can be invited/revoked; granular per-editor permission editing and Super Admin team management are not complete.
 - Users are listed from the first 100 auth users. General content/admin reads are bounded at 500; full pagination for larger datasets is outstanding.
@@ -32,7 +32,7 @@ The delivered release must not be presented as fully complete against the master
 
 - Authentication, role checks, RLS, input validation, private storage approval, and publication validation are implemented. Do not interpret this as an external security audit.
 - Managed auth protections apply. No additional application-level rate limiter was added because no standard durable primitive is provided; threat-model-specific limits require a separately reviewed design.
-- Upload MIME and size validation is implemented. Malware scanning and full server-side image re-encoding are not implemented.
+- Upload MIME, size, browser decoding and file-signature validation is implemented for landmark uploads. Malware scanning and full server-side image re-encoding are not implemented.
 - Published revision approval updates allowed text fields, not every numeric/relational/gallery field. Those need expanded typed transactional handling.
 - Public content source queries are limited at 1,000 records. Scale requires scoped queries/pagination.
 - Maps use the keyless OpenFreeMap basemap and its attribution; third-party service availability is external.

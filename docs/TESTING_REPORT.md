@@ -4,9 +4,14 @@
 
 ### Automated tests
 
-`bunx vitest run src/test/lujja-rules.test.ts src/test/app-routing.test.tsx --maxWorkers=2`
+`bunx vitest run src/test/landmark-photos.test.ts src/test/lujja-rules.test.ts src/test/app-routing.test.tsx --maxWorkers=2`
 
-10 assertions/tests passed across two files:
+15 tests passed across three files, including five focused photo-management tests:
+- Super Admin-only photo management.
+- JPEG/PNG/WebP validation with an 8 MB boundary.
+- Rejection of disguised file signatures.
+- Reorder preservation and boundary behavior.
+- Bilingual descriptions, rights and HTTPS source requirements.
 - Home route resolves.
 - Saving requires signed-in and verified status.
 - Only Super Admin may publish.
@@ -63,10 +68,21 @@ The latest harness output was `build OK`. Builds/typechecks were not run manuall
 - Initial owner invitation acceptance.
 - Editor email-invitation delivery and acceptance.
 - Password changes, email changes, deletion-request processing.
-- Private-media upload/public-serving flow and malicious file testing.
+- Full malicious-file penetration testing beyond signature and decoding validation.
 - Every map marker, clustering thresholds, pinch gestures and all filters on every viewport.
 - Database restore into a separate clean environment.
 - Production deployment, custom domains, high-volume pagination/load and external security audit.
 - Independent fact/translation review of every seeded historical claim.
 
 See `KNOWN_LIMITATIONS.md` for remaining acceptance work; no unexecuted test is counted as passed.
+
+## December 14 refinement checks
+
+- Existing UI recolored with the specified teal/turquoise/terracotta/ochre/olive/navy/cream palette; uploaded logo and real photographs retained.
+- Public pages, Arabic/English direction, map rendering, Arabic Petra search and country filtering checked at 430×786 and 1440×1000, without horizontal overflow or runtime page errors.
+- Temporary Super Admin reached all existing workspace tabs. A QA-only landmark accepted real licensed photo uploads. Upload, replace, reorder, set-cover, remove-gallery and clear-cover results persisted and public cover/gallery images loaded.
+- Phone-sized real upload confirmed by stored cover metadata and public image readback; Arabic photo tools showed no horizontal overflow.
+- Editor UI omitted Publish, photo-management and sensitive team tools. Direct backend draft publication failed with “Only Super Admin may publish”; live-photo action failed with “Only Super Admin may manage landmark photographs”; pre-approved media insertion failed with RLS denial.
+- Verified-account favorites were read back through My Collection after hydration.
+- QA landmark, its sources, photos, media objects and temporary role were cleaned up; real records and owner invitation retained.
+- Initial owner account does not yet exist. Its invitation is pending. Owner password login and mailbox confirmation/recovery are **not verified**; no password was created or exposed. The existing secure registration/confirmation/invitation-acceptance flow is connected with direct links.
