@@ -14,7 +14,7 @@
 - [x] Generate and inspect a clean downloadable source ZIP with 11 available static assets.
 
 ## Owner/external dependencies
-- [ ] Activate damin.lujja@gmail.com — owner must register, confirm their mailbox and accept `/admin-setup`.
+- [ ] Activate admin.lujja@gmail.com — preserve the verified account and accept `/admin-setup`.
 - [ ] Independently review bilingual cultural content — requires subject-matter/translation review before full accuracy acceptance.
 - [ ] Expand licensed photography and verified dataset — blocked source photos and wider researched content are not fabricated.
 - [ ] Verify real auth-email delivery and recovery — requires mailbox redemption and final-domain configuration.
@@ -27,3 +27,8 @@ The working initial release is not the complete final platform. `docs/KNOWN_LIMI
 - [x] Elegant missing-photo states and real landmark image upload, replace, reorder and delete tools.
 - [x] Check owner invitation/account and connect secure password setup/recovery; verify full Super Admin access with a temporary account. Owner mailbox/login still requires the owner.
 - [x] Verify public/mobile/desktop/Arabic/English, signed-in Super Admin, direct Editor denials and image upload readback.
+
+## Admin invitation repair
+- [ ] Correct the pending invitation to the existing verified admin.lujja@gmail.com account without duplicating accounts.
+- [ ] Verify invitation acceptance and Super Admin dashboard access as the owner.
+- [ ] Update access instructions and add a concrete account/invitation regression check.
